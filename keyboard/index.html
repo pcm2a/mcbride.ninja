@@ -7,6 +7,20 @@
   <link rel="icon" href="./assets/image/logo/logo.png">
   <link rel="stylesheet" href="./style.css">
   <style>html,body{margin:0;min-height:100vh;background:#0e1016}#app{min-height:100vh}</style>
+  <script id="default-language">
+    (() => {
+      const setLanguage = (language) => {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', language);
+        window.history.replaceState(window.history.state, '', url);
+      };
+      if (!new URL(window.location.href).searchParams.get('lang')) setLanguage('en');
+      // Preserve an explicit choice made using the configurator's language menu.
+      window.addEventListener('app:locale-changed', (event) => {
+        if (typeof event.detail === 'string' && event.detail) setLanguage(event.detail);
+      });
+    })();
+  </script>
   <script defer src="./app.js"></script>
 </head>
 <body>
